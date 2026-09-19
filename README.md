@@ -2,6 +2,8 @@
 
 Implementación exploratoria del principio de proporcionalidad anidada (NPP) aplicada a volúmenes transaccionales de criptomonedas.
 
+Base de datos: Mercado de criptomonedas, transaccinoes en USDT, FUSD, USDC. 2026 primer semestres, datos en frequencia de 10 minutos
+
 ## Primer acercamiento: modelo de un solo agente
 
 > **Nota metodológica:** este primer acercamiento modela una sola variable del simplex: la cuota futura de Bitcoin como agente individual.
