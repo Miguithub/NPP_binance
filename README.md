@@ -1,3 +1,20 @@
+# NPP y Graph Attention Networks para criptomonedas
+
+Estudio de cuotas transaccionales, predicción conjunta del simplex y utilidad incremental de la topología informacional. El repositorio incluye código, ablaciones y resultados guardados de tres y diez semillas.
+
+## Ruta de lectura
+
+1. [Modelo_GAT_NPP.ipynb](Modelo_GAT_NPP.ipynb) y [modelo_gat_npp.py](modelo_gat_npp.py): implementación del modelo conjunto.
+2. [GAT_crypto_contraste_experimental.ipynb](GAT_crypto_contraste_experimental.ipynb): comparación y ablaciones.
+3. [Importancia_topologia_informacional_BTC.ipynb](Importancia_topologia_informacional_BTC.ipynb): análisis específico de utilidad predictiva.
+4. [FIN_DE_CICLO_DATOS_GAT.md](FIN_DE_CICLO_DATOS_GAT.md): interpretación final y límites de las conclusiones.
+
+Estos archivos ya están en `main`; las referencias a ramas del texto histórico indican dónde se desarrollaron originalmente. Para ejecutar, proporcionar los Parquet de precio, volumen, actividad y simplex especificados por cada `Config`. Instalar [requirements_topologia_informacional.txt](requirements_topologia_informacional.txt) para ese análisis; el GAT requiere además PyTorch.
+
+Las tablas de [resultados/](resultados/) son evidencia de corridas anteriores. Esta revisión de presentación no reentrena el GAT ni convierte las asociaciones encontradas en una validación causal de la hipótesis económica.
+
+---
+
 # NPP
 
 Implementación exploratoria del principio de proporcionalidad anidada (NPP) aplicada a volúmenes transaccionales de criptomonedas.
@@ -108,3 +125,7 @@ Archivos:
 - `requirements_topologia_informacional.txt`.
 
 La operacionalización utiliza componentes NPP de primer orden, derivados de precio y de la cuota del simplex. Es deliberadamente accesible y transferible, pero todavía admite mejoras de representación mediante microestructura, volatilidad condicional y mediciones más directas de fricción y resistencia sistémica.
+
+## Verificación de esta publicación
+
+[Informe estático por archivo](docs/validation.json). Valida estructura y sintaxis; no sustituye la ejecución con datos ni la evaluación de los modelos.

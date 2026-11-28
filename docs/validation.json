@@ -1,0 +1,50 @@
+{
+  "review_date": "2026-11-27",
+  "scope": "default branch files and imported notebook snapshots",
+  "method": "JSON format and Python AST parsing; standard one-line notebook magics excluded from AST",
+  "full_dataset_execution": false,
+  "files": [
+    {
+      "repo": "NPP_cripto_10min",
+      "path": "analisis_topologia_informacional_btc.py",
+      "checked": 1,
+      "skipped": [],
+      "errors": []
+    },
+    {
+      "repo": "NPP_cripto_10min",
+      "path": "GAT_crypto_contraste_experimental.ipynb",
+      "checked": 37,
+      "skipped": [],
+      "errors": []
+    },
+    {
+      "repo": "NPP_cripto_10min",
+      "path": "Importancia_topologia_informacional_BTC.ipynb",
+      "checked": 25,
+      "skipped": [],
+      "errors": []
+    },
+    {
+      "repo": "NPP_cripto_10min",
+      "path": "Modelo_GAT_NPP.ipynb",
+      "checked": 12,
+      "skipped": [],
+      "errors": []
+    },
+    {
+      "repo": "NPP_cripto_10min",
+      "path": "modelo_gat_npp.py",
+      "checked": 1,
+      "skipped": [],
+      "errors": []
+    },
+    {
+      "repo": "NPP_cripto_10min",
+      "path": "Primer_acercamiento_modelo_un_solo_agente.ipynb",
+      "checked": 110,
+      "skipped": [],
+      "errors": []
+    }
+  ]
+}
