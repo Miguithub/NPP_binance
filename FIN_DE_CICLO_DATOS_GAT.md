@@ -12,7 +12,7 @@ El notebook estudia 471 nodos, con barras de 10 minutos y horizonte de una barra
 
 En GitHub se incluyen el notebook, este cierre en Markdown, tres tablas resumen de desarrollo y un registro de verificación. Las tablas históricas de tres y diez semillas ya están en el repositorio. Los restantes artefactos externos, pesos y datos de entrada continúan en las rutas de Drive documentadas por el notebook; esta publicación no afirma copiarlos todos.
 
-Fuente: [GAT crypto - contraste experimental](https://drive.google.com/file/d/1oQS_XZ57mKxqUtMb4JZSMWrQIvu24PNX/view).
+Fuente: [GAT_crypto_contraste_experimental.ipynb](GAT_crypto_contraste_experimental.ipynb).
 
 ## Balance de la predicción continua
 
