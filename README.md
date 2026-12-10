@@ -55,7 +55,7 @@ La topología agrega información incremental a la volatilidad observable. Es m�
 | Fecha (edición) | Etapa | Decisión |
 |---|---|---|
 | ago-2026 | Primer acercamiento: un solo agente (cuota futura de BTC) con información mutua, ARX, XGBoost y walk-forward | El simplex completo necesita un modelo conjunto |
-| sep-2026 | Ingeniería de datos y EDA del panel a 5 min (11/2024–12/2025) y diario (2019–2026) | Ramas de frecuencia (abajo) |
+| sep-2026 | Ingeniería de datos y EDA del panel a 5 min (`freq-5min`) y diario (`freq-diaria`) | Variables causales comunes a las tres frecuencias |
 | sep-2026 | **Modelo GAT + NPP** (`Modelo_GAT_NPP.ipynb`, `modelo_gat_npp.py`) | Cada activo es un nodo; grafo CLR causal; salida softmax sobre el simplex |
 | sep-2026 | Contraste de 3 semillas | El "GAT libre" compartía aristas energéticas, así que hacía falta un control puro |
 | sep-2026 | **Ablación de 10 semillas** con tres GAT identificables | Resultado principal (tabla de arriba) |
@@ -85,12 +85,14 @@ Notas científicas: [cabeza energética vs GAT](NOTA_CIENTIFICA_CABEZA_ENERGETIC
 
 | Rama | Contenido |
 |---|---|
-| `main` | Modelo, ablaciones, notas y resultados |
+| `main` | Modelo GAT + NPP a 10 min, ablaciones, notas y resultados |
 | `exp/modelo-gat` | Primer modelo conjunto GAT + NPP |
 | `exp/contraste-tres-semillas` | Contraste inicial de estabilidad |
 | `exp/ablacion-10-semillas` | Ablación con controles identificables |
-| `exp/topologia-informacional-btc` · `-a-k` | Pipeline de topología informacional |
+| `exp/topologia-informacional-btc` · `exp/topologia-informacional-btc-a-k` | Pipeline de topología informacional |
 | `exp/gat-fin-de-ciclo-conclusiones` | Cierre del ciclo de datos |
+| `freq-5min` (+ `-eda`, `-experimentos`, `-id-bucle`, `-analisis-btc`) | Panel a 5 minutos (nov-2024 → ene-2026): merge, ingeniería, EDA y experimentos BTC/BS |
+| `freq-diaria` (+ `-id`) | Panel diario (jul-2023 → jul-2026): primera aproximación al NPP y la neguentropía |
 
 ## Límites
 
