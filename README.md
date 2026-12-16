@@ -1,101 +1,82 @@
-# NPP + Graph Attention Networks: redistribución del volumen cripto
+# NPP: exploración diaria y preparación del análisis jerárquico
 
-> EN: Graph Attention Network that jointly forecasts the 10-minute redistribution of transaction volume across crypto assets, with an economic prior (Nested Proportionality Principle). Ten paired seeds: −31% KL vs persistence; the NPP prior adds a small but 10/10-consistent gain.
+Esta rama contiene la primera entrega exploratoria de la línea de trabajo **daily/weekly** para la futura aplicación del **Nested Proportionality Principle (NPP)** a datos de pares de Binance. Establece una base reproducible de cobertura, concentración y selección de variables antes de desarrollar y contrastar la jerarquía diaria/semanal.
 
-Pronostica qué porcentaje del volumen total del mercado cripto captará cada activo en los próximos 10 minutos. Cada activo es un nodo de una red de grafos con atención (GAT), y un principio económico de proporcionalidad anidada (NPP) se incorpora como restricción. Su aporte se mide con ablaciones: por las aristas del grafo y por una regularización en la pérdida.
+El análisis actual utiliza observaciones diarias. La agregación semanal y la aplicación posterior de NPP forman parte de la siguiente etapa. Esta entrega conserva las limitaciones detectadas y documenta las mejoras pendientes; no presenta esas correcciones como implementadas.
 
-**Pregunta:** ¿una representación energética del NPP mejora el pronóstico de la distribución del volumen frente a un GAT sin esa información?
+- **Rama:** `daily-weekly/062023-062026`.
+- **Notebook:** [062023-062026_jerarquia.ipynb](062023-062026_jerarquia.ipynb).
+- **Período:** junio de 2023 a junio de 2026.
 
-## Resultado clave: ablación de 10 semillas emparejadas (test cronológico de 2.016 observaciones)
+## Datos y alcance
 
-| Modelo | CE | KL | JS | MAE | RMSE |
-|---|---:|---:|---:|---:|---:|
-| Persistencia | 3,0562 | 0,2639 | 0,0511 | 0,000969 | 0,00866 |
-| GAT 100 % libre (grafo CLR) | 2,9756 | 0,1833 | 0,0391 | 0,000844 | 0,00727 |
-| GAT NPP solo aristas | 2,9748 | 0,1825 | **0,0389** | **0,000842** | 0,00728 |
-| **GAT + NPP** (aristas + pérdida) | **2,9743** | **0,1820** | 0,0390 | 0,000843 | **0,00727** |
+| Característica | Resultado verificado |
+|---|---:|
+| Observaciones diarias | 1.126 |
+| Pares | 593 |
+| Columnas | 7.119 |
+| Meses cubiertos | 37 |
+| Pares con `observed = 1` durante todo el período | 222 |
+| Pares con menos de 366 días de `observed = 0` | 317 |
+| Valores null / NaN / infinitos | 0 / 0 / 0 |
 
-```mermaid
-xychart-beta
-    title "KL medio en test (menor es mejor)"
-    x-axis ["Persistencia", "GAT libre", "NPP aristas", "GAT + NPP"]
-    y-axis "KL" 0.17 --> 0.27
-    bar [0.2639, 0.1833, 0.1825, 0.1820]
+El esquema contiene 12 columnas por par y tres columnas generales. La cobertura temporal global abarca del 1 de junio de 2023 al 30 de junio de 2026: no faltan fechas diarias ni meses completos. Esto no implica cobertura individual completa para los 593 pares.
+
+El notebook inspecciona el esquema y las muestras reales, analiza disponibilidad mediante `observed`, calcula distribuciones, percentiles y funciones de distribución acumulada, y compara cohortes mediante sumas diarias de `yp`. También estudia concentración histórica, anual y mensual, con rankings recalculados cada día para los tops del 1 %, 5 %, 10 %, 20 %, 30 %, 50 % y 75 %.
+
+La reducción exploratoria utiliza Shannon en dos capas: selección de pares y selección de variables dentro de los pares retenidos. Los niveles **95 % y 99 % representan objetivos de retención de la medida**, no intervalos de confianza estadísticos. La segunda capa utiliza entropías marginales discretizadas, con 20 intervalos como referencia y sensibilidad a 10 y 50 intervalos.
+
+## Diagnóstico de calidad
+
+### Disponibilidad, ceros y empates
+
+Según las notas de preparación del notebook, los NaN se sustituyeron previamente por cero y `observed` se generó antes de esa imputación. La ausencia de NaN no demuestra ausencia de faltantes. Por ejemplo, `0G_y` contiene 844 ceros y `2Z_y`, 854. La disponibilidad debe analizarse mediante los indicadores y su contrato de generación. Tampoco corresponde convertir indiscriminadamente ceros en faltantes: existen 2.804 celdas con `y = 0` y `observed = 1`.
+
+Por ello, los rankings de faltantes basados exclusivamente en NaN no discriminan: los 593 pares empatan en cero. En el ranking de días con `observed = 0`, 222 pares empatan en cero; seleccionar 66 mediante desempate alfabético no establece una superioridad estadística de esos 66. Se hará explícito este empate en tablas, títulos y visualizaciones.
+
+### Discrepancias concentradas en octubre de 2024
+
+| Relación evaluada | Discrepancias | Pares afectados | Error absoluto máximo |
+|---|---:|---:|---:|
+| `y = par × v` | 9.125 | 381 | 388.009.388,77 |
+| `turnover = buy + sell` | 9.229 | 380 | 75.837.168,98 |
+
+Todas estas discrepancias se concentran en octubre de 2024 y afectan, en conjunto, a 381 pares. Las comparaciones utilizan `rtol = 1e-9` y `atol = 1e-8`. Las notas del notebook indican que ese mes se generó artificialmente por falta de datos originales; esta información de procedencia no se deduce de las discrepancias numéricas. La auditoría justifica revisar el proceso generador, pero no determina qué operación originó cada inconsistencia. Aunque la introducción del notebook anuncia un suavizado, el código de esta versión todavía no lo implementa.
+
+En la siguiente versión se investigará su origen y se incorporará un tratamiento de suavizado explícito y auditable para estas anomalías. Se conservarán los valores originales, se documentarán las celdas afectadas y se compararán los resultados antes y después. La elección del método dependerá del diagnóstico; cualquier uso predictivo deberá impedir que el tratamiento incorpore información futura.
+
+### Indicadores, orden y composición
+
+Se identificaron 99 casos de `observed = 0` con `active_trading = 1`, en seis pares, y 130 casos de `observed = 0` con valor positivo en la columna base del par, en siete pares. Todos corresponden a octubre de 2024.
+
+Las inconsistencias entre `observed` y `active_trading` fueron revisadas mediante un análisis de sensibilidad: reclasificar únicamente esos 99 indicadores en una copia **no cambia la composición de las cohortes de 222 y 317 pares ni sus sumas diarias de `yp`**. Son errores de consistencia sin implicación sobre esos agregados en el escenario evaluado. Sí cambian los conteos individuales de seis pares; no se concluye impacto nulo sobre cualquier análisis. La fuente permanece intacta y la revisión del contrato de indicadores sigue pendiente.
+
+El orden físico presenta 36 retrocesos temporales y comienza en `2026-06-01`. El notebook ordena la copia de análisis cronológicamente. Además, USDC, FDUSD y USD1 aparecen en el top 1 % diario. Se compararán escenarios con stablecoins, sin ellas y como grupo separado para distinguir su participación en la concentración.
+
+## Revisión técnica y mejoras previstas
+
+| Área | Limitación actual y acción prevista |
+|---|---|
+| Shannon | Las entropías marginales sin normalizar comparan variables binarias, cuyo máximo es `ln(2)`, con continuas discretizadas en 20 intervalos, cuyo máximo es `ln(20)`. Se revisará la normalización o el tratamiento por tipo y el papel explícito de la columna base del par. La selección actual no garantiza conservar información conjunta ni capacidad predictiva. |
+| Parámetros y etiquetas | Nombres como `menos366`, `completos222`, `_593_` y `top66` fijan cifras que pueden quedar desactualizadas. Las etiquetas se derivarán de parámetros y resultados reales. |
+| Gráficos y comprobaciones | `make_all_figures` modifica `plt.rcParams` globalmente; se sustituirá por contexto local. Se retirará `coverage` sin uso y se reemplazará la comparación de tipos de una copia consigo misma por validaciones independientes. Los controles críticos mediante `assert` pasarán a excepciones explícitas, pues `python -O` los desactiva. |
+| Memoria | Coexisten representaciones Arrow, `original`, `frame` y matrices por variable; además, la detección de duplicados recorre 7.119 columnas. Se reducirá la materialización de copias y se evaluarán lecturas selectivas o procesamiento por lotes al escalar. |
+| Cálculo repetido | Se vectorizarán, cuando corresponda, los bucles de `daily_rows`, `profiles` y `detailed_months`. Se reutilizarán nombres ordenados, agrupaciones mensuales y resultados de `np.unique` entre configuraciones de intervalos. Se revisarán las comprobaciones solapadas con `math.fsum` y `via_y`, conservando los controles complementarios. |
+| Mantenimiento | Se unificarán las rutas de `run_analysis`, `run_complete_analysis` y las celdas; la generación de períodos; y las estadísticas de `describe`, `_four_stats` y `basic_stats`. También se centralizarán empates del top 66, meses, retenciones, `TOPS` e imports repetidos. |
+
+Estas mejoras prepararán un análisis más consistente y eficiente. La selección histórica actual es retrospectiva: antes de utilizarla en modelado, discretización, selección, escalado y demás transformaciones deberán ajustarse exclusivamente con el tramo de entrenamiento.
+
+## Reproducción y trazabilidad
+
+1. Abrir el notebook en un entorno Jupyter o Google Colab con NumPy, pandas, PyArrow y Matplotlib.
+2. Configurar `RUTA_PARQUET` con la ubicación del archivo en el entorno de ejecución; la copia publicada conserva una ruta de Google Drive que debe adaptarse. El acceso a los datos se gestiona por separado.
+3. Ejecutar las celdas en orden, empezando por inspección y diagnóstico. Mantener activadas las comprobaciones: la versión actual no debe ejecutarse con `python -O`.
+4. Revisar tablas indispensables y gráficos dentro del notebook antes de interpretar las selecciones. Los resultados describen esta versión de la fuente y sus criterios.
+
+Archivo de referencia: `062023-062026.parquet`, de 43.036.986 bytes. SHA-256:
+
+```text
+236c14c61ce7b6685172e387b809fb5a85f69c242d665001e982bc87837b412d
 ```
 
-- **GAT + NPP frente a persistencia:** KL −31,1 %, JS −23,8 %, MAE −13,0 %, RMSE −16,0 %. Los tres GAT superan a persistencia en las 10 semillas.
-- **Canal de aristas:** frente al GAT libre, mejora CE, KL, JS y MAE en **10/10 semillas**. El IC bootstrap 95 % de ΔKL es [−0,00097; −0,00051].
-- **Regularización adicional:** mejora CE y KL en 9/10 semillas, a cambio de JS y MAE ligeramente peores.
-- **Tamaño del efecto:** el GAT explica el 98,4 % de la ganancia en KL y el NPP aporta el 1,6 % restante. Es un sesgo inductivo **pequeño pero estable y medible**.
-- **Geometría:** en distancia de Aitchison gana persistencia (2,78 contra 4,66). Los GAT reparten mejor la masa pero reproducen peor los log-ratios de la cola.
-
-### Topología informacional de BTC (holdout cronológico, 7.808 observaciones)
-
-La cuota de BTC en el simplex (`BTC_y`) se evaluó como descriptor de régimen de volatilidad con modelos anidados de la misma arquitectura:
-
-| Clasificación de 3 regímenes | BA | Macro F1 |
-|---|---:|---:|
-| Dummy (clase mayoritaria) | 0,333 | 0,184 |
-| LightGBM solo topología | 0,444 | 0,429 |
-| LightGBM solo volatilidad | 0,505 | 0,502 |
-| **LightGBM volatilidad + topología** | **0,512** | **0,506** |
-
-La topología agrega información incremental a la volatilidad observable. Es más útil como descriptor de régimen que como predictor directo del precio.
-
-**Stack:** Python · PyTorch (GAT) · LightGBM · XGBoost · scikit-learn · statsmodels · pandas · PyArrow
-
-## Datos
-
-- Panel de criptoactivos con todas las transacciones convertidas a dólares corrientes (pares en stablecoins), en barras de 10 minutos.
-- 20 variables por nodo calculadas de forma causal a partir de OHLCV y de la cuota: sorpresa de Shannon, proxies de liquidez y estabilidad, medias móviles, MACD, RSI, asimetría, curtosis y el índice operativo `n = EMA_precio / sorpresa`.
-- Cortes cronológicos, purga, escalado ajustado solo en train y `shuffle=False`.
-
-## Proceso
-
-| Fecha (edición) | Etapa | Decisión |
-|---|---|---|
-| ago-2026 | Primer acercamiento: un solo agente (cuota futura de BTC) con información mutua, ARX, XGBoost y walk-forward | El simplex completo necesita un modelo conjunto |
-| sep-2026 | Ingeniería de datos y EDA del panel a 5 min (`freq-5min`) y diario (`freq-diaria`) | Variables causales comunes a las tres frecuencias |
-| sep-2026 | **Modelo GAT + NPP** (`Modelo_GAT_NPP.ipynb`, `modelo_gat_npp.py`) | Cada activo es un nodo; grafo CLR causal; salida softmax sobre el simplex |
-| sep-2026 | Contraste de 3 semillas | El "GAT libre" compartía aristas energéticas, así que hacía falta un control puro |
-| sep-2026 | **Ablación de 10 semillas** con tres GAT identificables | Resultado principal (tabla de arriba) |
-| sep–oct 2026 | Topología informacional de BTC (`analisis_topologia_informacional_btc.py`) | `BTC_y` aporta como gate de régimen |
-| oct-2026 | Cierre de ciclo: intensidad NPP, identificación, coherencia composicional y estabilidad dentro del test | [`FIN_DE_CICLO_DATOS_GAT.md`](FIN_DE_CICLO_DATOS_GAT.md) |
-
-Notas científicas: [cabeza energética vs GAT](NOTA_CIENTIFICA_CABEZA_ENERGETICA_VS_GAT_NPP.md) · [3 semillas](NOTA_CIENTIFICA_CONTRASTE_TRES_SEMILLAS.md) · [10 semillas](NOTA_CIENTIFICA_ABLACION_10_SEMILLAS.md) · [topología BTC](NOTA_CIENTIFICA_TOPOLOGIA_INFORMACIONAL_BTC.md).
-
-## Estructura
-
-| Archivo | Función |
-|---|---|
-| `Modelo_GAT_NPP.ipynb` · `modelo_gat_npp.py` | Modelo conjunto: notebook ejecutado y fuente reproducible |
-| `GAT_crypto_contraste_experimental.ipynb` | Contraste de 3 semillas y ablación de 10 semillas |
-| `Importancia_topologia_informacional_BTC.ipynb` · `analisis_topologia_informacional_btc.py` | Topología informacional de BTC |
-| `Primer_acercamiento_modelo_un_solo_agente.ipynb` | Modelo de un solo agente |
-| `resultados/` | CSV por semilla, contrastes emparejados y métricas holdout / walk-forward |
-
-## Reproducir
-
-1. `pip install -r requirements.txt` (con PyTorch para el GAT).
-2. Proveer los Parquet de precio, volumen, actividad y simplex que define cada `Config`.
-3. Para el GAT, ejecutar `Modelo_GAT_NPP.ipynb` o `python modelo_gat_npp.py`.
-4. Para la topología: `python analisis_topologia_informacional_btc.py --output-dir resultados/topologia_informacional_btc`.
-
-## Ramas
-
-| Rama | Contenido |
-|---|---|
-| `main` | Modelo GAT + NPP a 10 min, ablaciones, notas y resultados |
-| `exp/modelo-gat` | Primer modelo conjunto GAT + NPP |
-| `exp/contraste-tres-semillas` | Contraste inicial de estabilidad |
-| `exp/ablacion-10-semillas` | Ablación con controles identificables |
-| `exp/topologia-informacional-btc` · `exp/topologia-informacional-btc-a-k` | Pipeline de topología informacional |
-| `exp/gat-fin-de-ciclo-conclusiones` | Cierre del ciclo de datos |
-| `freq-5min` (+ `-eda`, `-experimentos`, `-id-bucle`, `-analisis-btc`) | Panel a 5 minutos (nov-2024 → ene-2026): merge, ingeniería, EDA y experimentos BTC/BS |
-| `freq-diaria` (+ `-id`) | Panel diario (jul-2023 → jul-2026): primera aproximación al NPP y la neguentropía |
-
-## Límites
-
-- Las semillas miden estabilidad de optimización sobre un único corte temporal, no robustez entre períodos. El siguiente paso es un walk-forward con grafo y escalado reajustados en cada ventana.
-- Las 20 variables son una operacionalización mínima del NPP, sin microestructura ni volatilidad condicional. El efecto observado es una cota conservadora.
-- No se infiere causalidad económica ni rentabilidad.
+La siguiente entrega documentará las modificaciones del generador, el tratamiento de octubre de 2024, la revisión de Shannon y sus efectos cuantificados. Sobre esa base se desarrollará la aplicación diaria/semanal de NPP, manteniendo separación entre evidencia exploratoria, decisiones metodológicas y validación posterior.
