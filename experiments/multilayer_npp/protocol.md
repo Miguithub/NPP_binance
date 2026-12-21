@@ -1,0 +1,17 @@
+# Scope of the falsification exercise
+
+Internal research plan, 2026-12-21. This is a retrospective investigation of previously seen datasets. It is not a preregistered confirmatory study. Forecast specifications were fixed before examining their test losses.
+
+## Mechanism and eligibility
+
+A proposed partition has three binary nodes, with the left subtree joined to a competing right child. The external candidates are BTC versus six other coins, their union versus three equity funds, then their union versus a gold fund. The same-venue candidates are SOL versus ADA, their union versus ETH, then their union versus BTC. Eligibility requires evidence consistent with bilateral displacement at every node. These are hypotheses about demand for speculative turnover, not assumptions of proven rivalry. Distinct times of day, correlated demand, liquidity feedback, trade reporting, investor heterogeneity and order routing can all violate identification.
+
+At each node and in both directions, estimate whether an innovation in one leg predicts a decline in next-period **absolute** turnover growth in the other. Test H0 beta >= 0 against H1 beta < 0. Require six negative effects passing the within-design Holm 5% rule and stable direction by period. For Binance additionally require the within-segment placebo and tail checks in experiment 04. Failed eligibility vetoes a general substitution claim. Passing would still leave structural substitution unidentified without a credible exogenous shock. Never impose competition by conditioning on the contemporaneous sum or testing the two complementary shares against one another.
+
+## Incremental prediction and topology
+
+The primary target is the next UTC day distribution across SOL, ADA, ETH and BTC volumes on Binance. Reproduce the signed imbalance implementation at each child, eta = imbalance / surprisal. Use three levels and compute leaf probabilities by multiplying conditional forecasts. Realized reconstruction has zero evidentiary weight. This dynamic mapping is an auxiliary hypothesis, not a prediction uniquely implied by NPP.
+
+Exclude October 2024, including windows and targets that cross it. Tune by average validation KL on April–September 2024 only, then evaluate outcome dates January 2025 through June 2026 with purged monthly forward fits. Never tune on holdout scores. The primary incremental comparison is against a matched nonlinear component model. Also require superiority to a flat share model, a local model and persistence. Test mean paired KL savings > 0 at one-sided 5% with Holm across these four comparisons, 14-day circular block bootstrap, and check 7 and 28 days. Require savings in all three calendar half-years and a practical gain of at least 1% relative to components. That threshold is a research convention, not a monetary return. Smaller losses from eta can only reflect functional form or regularization, since eta is measurable from the same components.
+
+Diagnostic stress tests use 7-day-ahead outcomes, quote-turnover proxy, tail days, lagged imbalance placebo, empirical interval coverage and all 15 labeled binary trees on four leaves. Keep the proposed topology unchanged. Treat temporal placebos around US spot ETF approval as event diagnostics. Report all diagnostics even if the eligibility test fails. They cannot override its veto. The two datasets overlap economically and are not independent replications.
