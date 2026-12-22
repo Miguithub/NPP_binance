@@ -1,0 +1,9 @@
+case,n,top_share,hhi,effective_shares,max_eta,effective_eta,eta_selects_share_leader
+monopoly_limit,1,1,1,1,positive_limit,1,True
+balanced_duopoly,2,0.5,0.5,2,0.721347520444,2,True
+asymmetric_duopoly,2,0.85,0.745,1.34228187919,5.23015997353,1.03022819676,True
+reversing_duopoly,2,0.85,0.745,1.34228187919,0.521843640828,1.23258901578,False
+dominant_firm_fringe,16,0.85,0.724,1.38121546961,5.23015997353,1.01249165052,True
+three_firm_same_hhi_as_balanced_pair,3,0.666666666667,0.5,2,1.64420230825,1.23121548562,True
+balanced_oligopoly,5,0.2,0.2,5,0.124266986912,5,True
+fragmented,100,0.01,0.01,100,0.00217147240952,100,True

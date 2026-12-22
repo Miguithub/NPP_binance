@@ -1,0 +1,4 @@
+time,delta_wallet_usdm,delta_other_usdm,delta_share_pp,opposite_directions,eta_wallet_lag_weight,eta_other_lag_weight
+2023-12-31,-43.79,406.01,-0.606957087,True,0.00352932527,96.5674393
+2024-12-31,2.57,295.34,-0.00530199252,False,0.00220494094,97.6767514
+2025-12-31,-27.83,1536.04,-0.430892313,True,0.00195617657,170.949039

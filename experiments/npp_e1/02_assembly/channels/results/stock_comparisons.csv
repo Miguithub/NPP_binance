@@ -1,0 +1,3 @@
+pool,first,last,matched_dates,consecutive_changes,opposite_directions,pearson_log_change,spearman_log_change
+DAI,2023-02-28,2026-01-31,36,35,18,0.290678052,0.221288515
+USDC,2024-11-30,2026-01-31,15,14,7,0.346917152,0.257142857

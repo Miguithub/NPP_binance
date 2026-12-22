@@ -1,0 +1,7 @@
+private/
+replay/
+*.parquet
+*.zip
+*.sqlite
+__pycache__/
+.ipynb_checkpoints/

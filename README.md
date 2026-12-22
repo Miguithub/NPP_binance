@@ -4,7 +4,19 @@
 
 [Daily NPP report](experiments/multilayer_npp/REPORT.md) · [Economic substitution report](experiments/economic_substitution/REPORT.md) · [Market data](experiments/market_data/) · [Intraday models](docs/intraday.md)
 
-## Main findings
+## E1 · What changes when the ranking changes?
+
+[Study guide](experiments/npp_e1/) · [October reconstruction](experiments/npp_e1/01_october/) · [BTC and adjacent markets](experiments/npp_e1/02_assembly/) · [Resistance and ranking](experiments/npp_e1/03_factors/) · [Industry comparisons](experiments/npp_e1/04_industries/)
+
+The product of conditional shares is an accounting identity at each date. E1 separates its numerical verification from resistance stability and the ability of a ranking to track changes in competitive position. Here $p$ counts enclosing markets and $q$ counts resistance factors.
+
+- **Measurement.** We recovered 41 Binance pairs for October 2024 and kept modeled values separate. Across 31 masked months, median BTC share error fell from 24.80 percentage points with only eight assets to 1.05 with the observed core and a modeled remainder.
+- **Daily rankings.** Relative trade counts passed both one-level screens. A new trailing-turnover transformation tracked current ranks closely. A simpler geometric blend slightly outperformed it on the following week. The first two-level candidate missed its evaluation thresholds.
+- **Market structure.** Across four industries the index tracked the direction of 88 of 110 changes in concentration on comparable rosters. The recorded market denominator and hidden activity remain central to interpretation.
+
+Run `python experiments/npp_e1/verify.py` to check the 38 E1 reference tables. The two earlier daily studies below retain their original specifications.
+
+## Main findings from the earlier studies
 
 | Question | Evidence | Interpretation |
 | --- | --- | --- |
@@ -71,4 +83,4 @@ python -m pip install -r requirements.txt
 python -m jupyter lab
 ```
 
-The notebooks show their original estimates. Exact replay requires the matching source vintages and venue data. The repository contains **61 complete research tables and one event table limited to dates, offsets and log ratios** across the two studies. The [data pipeline](experiments/market_data/) also includes coverage and basket sensitivity. Raw provider records, account data and private archive links are excluded. The intraday project retains its [original filenames and research notes](docs/intraday.md) for continuity.
+The notebooks show their original estimates. Exact replay requires the matching source vintages and venue data. The two earlier daily studies contain **61 complete research tables and one event table limited to dates, offsets and log ratios** across the two studies. The [data pipeline](experiments/market_data/) also includes coverage and basket sensitivity. Raw provider records, account data and private archive links are excluded. The intraday project retains its [original filenames and research notes](docs/intraday.md) for continuity.

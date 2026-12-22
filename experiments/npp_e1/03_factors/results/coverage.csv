@@ -1,0 +1,3 @@
+sample,retained,calendar,min_coverage,median_coverage,min_assets,max_assets
+development,480,580,0.9017732595339252,0.9739949942616832,362,384
+holdout,497,546,0.9015733892543503,0.979659426935857,379,444
