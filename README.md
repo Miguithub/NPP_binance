@@ -4,6 +4,14 @@
 
 [Daily NPP report](experiments/multilayer_npp/REPORT.md) · [Economic substitution report](experiments/economic_substitution/REPORT.md) · [Market data](experiments/market_data/) · [Intraday models](docs/intraday.md)
 
+## E2 · Can nested scores beat a share forecast?
+
+[Study guide](experiments/npp_e2/) · [20 candidates](experiments/npp_e2/01_screen/) · [Locked test](experiments/npp_e2/02_holdout/) · [BTC models](experiments/npp_e2/03_beta/) · [Gold and tokenized securities](experiments/npp_e2/04_securities/)
+
+**The selected three-level model reduced held-out mean squared error by 0.926%, below the 1% decision threshold.** The 95% block interval ran from −0.117% to +2.094%. We selected trade count, bilateral balance and observed archive age before scoring 146 origins from July through November 2026. The model beat a randomized tree by 0.821%. The simple share-reversion signal had a stronger rank correlation with subsequent changes than the compact negentropy gap.
+
+The separate descriptive study found a different index and volume leader on 37 of 145 eligible dates in a pool of PAXG and tokenized securities. The BTC neural network and time-series system failed to beat the share benchmark in validation. Run Python on [the verification script](experiments/npp_e2/verify.py) to audit ten public E2 summary tables.
+
 ## E1 · What changes when the ranking changes?
 
 [Study guide](experiments/npp_e1/) · [October reconstruction](experiments/npp_e1/01_october/) · [BTC and adjacent markets](experiments/npp_e1/02_assembly/) · [Resistance and ranking](experiments/npp_e1/03_factors/) · [Industry comparisons](experiments/npp_e1/04_industries/)
