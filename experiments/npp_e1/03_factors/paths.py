@@ -9,13 +9,18 @@ HOME=Path(os.environ.get("NPP_HOME",HERE.parent/"private"))
 OUT=HERE/"results"
 OUT.mkdir(exist_ok=True)
 
-venue=pd.read_parquet(HOME/"october_panel.parquet")
-venue=venue[venue.source.eq("observed")]
-y=venue.pivot(index="time",columns="asset",values="y").fillna(0.)
-t=venue.pivot(index="time",columns="asset",values="turnover").fillna(0.)
-y.index=t.index=pd.to_datetime(y.index).astype("datetime64[ns]")
-fx=pd.read_parquet(HOME/"series/USDT.parquet").set_index("time").close
-fx.index=pd.to_datetime(fx.index)
+if not (HOME/"factor_inputs.npz").exists():
+    if "build_cache" not in globals():
+        from cache_inputs import build_cache
+    build_cache(HOME)
+archive=np.load(HOME/"factor_inputs.npz",allow_pickle=False)
+def cached_frame(name,labels=None):
+    labels=labels or name
+    return pd.DataFrame(archive[name],index=pd.DatetimeIndex(archive[labels+"_dates"],name="time"),
+                        columns=archive[labels+"_assets"])
+y=cached_frame("clean_y","clean")
+t=cached_frame("clean_turnover","clean")
+fx=cached_frame("fx").close
 y=y.mul(fx.reindex(y.index),axis=0)
 t=t.mul(fx.reindex(t.index),axis=0)
 assert y.notna().all().all() and t.notna().all().all()
@@ -88,7 +93,7 @@ for period,lo,hi in [("pre_gap","2023-06-01","2024-09-30"),("post_gap","2024-11-
     run(period,"internal",a[core],v[core],two(a),two(v))
 
 # Same observed US session labels for each external comparison, without overlapping exposure sums.
-b=pd.read_parquet(HOME/"market_B.parquet").set_index("time")
+b=cached_frame("market")
 ag=pd.read_csv(HOME/"silver.csv",parse_dates=["time"]).set_index("time")
 ex=pd.DataFrame({k:b["p"+k]*b["b"+k] for k in ("GLD","XLK","QQQ","BIL")})
 ex["SLV"]=ag.close*ag.volume
@@ -104,15 +109,13 @@ pd.concat(record).to_csv(OUT/"btc_node_first.csv",index=False)
 print(results[results.power.eq(.125)][["window","proxy","dates","G2_tv","inner_rho","upper_leader_accuracy","switches","switch_accuracy"]].round(4).to_string(index=False))
 
 # Keep the October evaluation separate. Rank the same 41 observed names under both y scenarios.
-bars=pd.read_parquet(HOME/"october_candles.parquet")
-truth=bars.pivot(index="time",columns="asset",values="quote_volume")
+truth=cached_frame("truth")
 def top10(x):
     return x.rank(axis=1,ascending=False,method="first")<=10
 tests=[]
 for method in ("yahoo","observed_core"):
     name="october_panel" if method=="yahoo" else "october_observed_core"
-    f=pd.read_parquet(HOME/(name+".parquet"))
-    z=f.pivot(index="time",columns="asset",values="y").fillna(0.)
+    z=cached_frame(name)
     prior=z.shift(1).rolling(28).mean().pow(.125).reindex(truth.index)
     share=norm(z.reindex(truth.index))
     eta=(norm(prior.where(share.gt(0)))/(-np.log(share.where(share>0)))).where(share>0,0.)
@@ -125,3 +128,5 @@ for method in ("yahoo","observed_core"):
            zero_weight_asset_days=int(s.eq(0).sum().sum()),
            median_btc_rank=s.rank(ascending=False,axis=1).BTC.median()))
 pd.DataFrame(tests).to_csv(OUT/"october_ranking.csv",index=False)
+
+archive.close()

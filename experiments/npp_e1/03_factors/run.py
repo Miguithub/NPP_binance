@@ -3,24 +3,27 @@ import os
 from pathlib import Path
 import numpy as np
 import pandas as pd
-import pyarrow.parquet as pq
+
 
 HERE = Path(__file__).resolve().parent
 HOME = Path(os.environ.get("NPP_HOME", HERE.parent / "private"))
 OUT = HERE/"results"
 OUT.mkdir(exist_ok=True)
-source = pq.ParquetFile(HOME/"062023-062026.parquet")
-assets = sorted(c[:-2] for c in source.schema_arrow.names if c.endswith("_y") and c!="USDT_y")
+if not (HOME/"factor_inputs.npz").exists():
+    if "build_cache" not in globals():
+        from cache_inputs import build_cache
+    build_cache(HOME)
+source = np.load(HOME/"factor_inputs.npz",allow_pickle=False)
+assets = source["assets"].tolist()
 core = "BTC ETH SOL BNB XRP DOGE ADA LTC".split()
 ix = [assets.index(i) for i in core]
-stamp = pd.DatetimeIndex(source.read(columns=["bar_start"]).column(0).to_pandas()).tz_convert(None)
+stamp = pd.DatetimeIndex(source["stamp"])
 order = np.argsort(stamp)
 dates = stamp[order]
 assert dates.equals(pd.date_range("2023-06-01","2026-06-30"))
 gap = (dates.year==2024)&(dates.month==10)
 def matrix(field):
-    cols = [i+"_"+field for i in assets]
-    return source.read(columns=cols).to_pandas().to_numpy(float)[order]
+    return source[field][order]
 Y = matrix("y")
 T = matrix("turnover_usdt_proxy")
 eligible = (matrix("observed")==1)&(matrix("active_trading")==1)&(Y>0)&(T>0)&~gap[:,None]
@@ -249,3 +252,5 @@ for alpha in (.125,.25,.5,1.):
           eta=eta[use,b],rank=pd.DataFrame(eta).rank(axis=1,ascending=False).to_numpy()[use,b],
           retained=mass[use])).to_csv(OUT/"btc_exploratory.csv",index=False)
 pd.DataFrame(summary).to_csv(OUT/"matched_control.csv",index=False)
+
+source.close()
