@@ -4,7 +4,7 @@ The hierarchy is a research classification. It assigns each ticker a single prim
 
 ## Formation
 
-Use 1 June through 31 July 2023 UTC and exclude the USDT self-reference. For each symbol, sum the panel's positive `y` over days marked observed and actively traded with finite positive quote turnover. Sort by descending sum and break ties alphabetically. All 371 symbols with positive mass appear in taxonomy.csv (private archive). The top 100 held 90.9059% of measured activity in those 61 days. Three of the 100 had shorter histories, so a full lag requirement can delay their first usable observation. Start modeling on 1 August 2023 or later.
+Use 1 June through 31 July 2023 UTC and exclude the USDT self-reference. For each symbol, sum the panel's positive `y` over days marked observed and actively traded with finite positive quote turnover. Sort by descending sum and break ties alphabetically. All 371 symbols with positive mass appear in [taxonomy.csv](taxonomy.csv). The top 100 held 90.9059% of measured activity in those 61 days. Three of the 100 had shorter histories, so a full lag requirement can delay their first usable observation. Start modeling on 1 August 2023 or later.
 
 The assignment was designed retrospectively from formation tickers and their economic roles. Category membership was fixed before checking subsequent membership counts. This is a historical simulation. There is no independent archive of classifications made in 2023. The code uses [ticker strings](taxonomy.py), so token migrations, ticker reuse and changes of economic function can weaken this design.
 

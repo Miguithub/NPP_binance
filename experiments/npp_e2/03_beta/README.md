@@ -74,4 +74,4 @@ Positive percentages mean a reduction in error relative to full M0.
 
 The 95% interval for the frozen-slope network's MSE minus M0 is −0.00123 to +0.00346. Daily labels overlap. The intervals use paired squared-loss differences with Bartlett weights through 14 calendar lags. They condition on fitted models and omit adjustment for multiple comparisons. One seed and a single BTC path limit generalization. Even the best simple comparator falls short of a 1% reduction.
 
-[Training dates](results/splits.csv) · [Slopes](results/slopes.csv) · [Integration diagnostics](results/integration.csv) · Validation forecasts (private archive) · [Metrics](results/metrics.csv)
+[Training dates](results/splits.csv) · [Slopes](results/slopes.csv) · [Integration diagnostics](results/integration.csv) · [Validation forecasts](results/predictions.csv) · [Metrics](results/metrics.csv)

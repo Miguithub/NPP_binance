@@ -8,12 +8,12 @@
 
 ## Economic hierarchy
 
-Form the top 100 by aggregate observed activity in June and July 2023. They represented 90.91% of activity then. Assign each to one of seven categories inside money, infrastructure or applications. Preserve all other activity in a residual block split into ranks 101–200 and the remainder. These are accounting groups. Some assets disappear, change ticker or change use. The classification is retrospective, frozen for this comparison and open to challenge. See the [membership rationale](../TAXONOMY.md) and formation ranking (private archive).
+Form the top 100 by aggregate observed activity in June and July 2023. They represented 90.91% of activity then. Assign each to one of seven categories inside money, infrastructure or applications. Preserve all other activity in a residual block split into ranks 101–200 and the remainder. These are accounting groups. Some assets disappear, change ticker or change use. The classification is retrospective, frozen for this comparison and open to challenge. See the [membership rationale](../TAXONOMY.md) and [formation ranking](../taxonomy.csv).
 
 - At two levels the path is asset → category → covered venue.
 - At three levels the path is asset → category → block → covered venue.
 
-Require at least five scoreable assets per terminal category, including residual categories, on the real and randomized trees. Each block has at least two categories. Requiring five categories under each of three blocks would impose a different taxonomy. The smallest eligible asset group in validation had six members on the real tree and seven on the randomized tree. Compare only the fixed 100 as forecast targets. Later arrivals remain in the denominator. The coverage series (private archive) shows who can enter each day.
+Require at least five scoreable assets per terminal category, including residual categories, on the real and randomized trees. Each block has at least two categories. Requiring five categories under each of three blocks would impose a different taxonomy. The smallest eligible asset group in validation had six members on the real tree and seven on the randomized tree. Compare only the fixed 100 as forecast targets. Later arrivals remain in the denominator. The [coverage series](results/eligibility.csv) shows who can enter each day.
 
 ## From market activity to local scores
 
@@ -38,7 +38,7 @@ G_{ik}=\frac{a_{ik}}{\sum_{h\in E_k}a_{hk}},\qquad
 \eta_{ik}=\frac{G_{ik}}{s_{ik}}.
 $$
 
-$E_k$ is the eligible sibling set. There are six pairs and four triples, each on both trees. The compact score is $\bar\eta_i=\exp(p^{-1}\sum_k\ln\eta_{ik})$. The largest selected path reconstruction error was $1.67\times10^{-16}$. The identity holds independently of forecasting performance. The BTC path table (private archive) records the three local splits. The private release includes the 89,994 daily asset paths through June 2026 for this specification.
+$E_k$ is the eligible sibling set. There are six pairs and four triples, each on both trees. The compact score is $\bar\eta_i=\exp(p^{-1}\sum_k\ln\eta_{ik})$. The largest selected path reconstruction error was $1.67\times10^{-16}$. The identity holds independently of forecasting performance. The [BTC path table](results/btc_edges.csv) records the three local splits. The private release includes the 89,994 daily asset paths through June 2026 for this specification.
 
 ## Prediction design
 
@@ -60,6 +60,6 @@ Fit pooled ridge regressions with a free intercept. Standardize predictors using
 | M3 | Separate $\ln s_k$ and $\ln G_k$ | 0.338416 |
 | Placebo | M2 with shuffled membership | 0.338310 |
 
-Train on 446 origins from 1 August 2023 through 24 December 2024, covering 42,725 rows. Validate on 539 dates from 1 January 2025 through 23 June 2026, covering 45,434 rows. The seven-day label ends inside each split. No coefficients are refit on validation. See daily errors (private archive) and [weekday sensitivity](results/weekday.csv).
+Train on 446 origins from 1 August 2023 through 24 December 2024, covering 42,725 rows. Validate on 539 dates from 1 January 2025 through 23 June 2026, covering 45,434 rows. The seven-day label ends inside each split. No coefficients are refit on validation. See [daily errors](results/selected_daily.csv) and [weekday sensitivity](results/weekday.csv).
 
 **Unfitted score.** The daily cross-sectional Spearman correlation of the percentile-rank gap $\operatorname{rank}(\bar\eta)-\operatorname{rank}(r)$ with the realized change averaged 0.027. Simple reversion $\ln(\bar r_{28}/\bar r_7)$ reached 0.290. Using current shares to define the index makes contemporaneous agreement partly mechanical. Prediction is a separate question.

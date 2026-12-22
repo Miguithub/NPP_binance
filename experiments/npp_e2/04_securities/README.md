@@ -45,11 +45,11 @@ The first day with five mature pool members was 9 July. On 145 qualifying dates 
 
 **The activity leader differed from the index leader on 37 of 145 scored dates** when comparing eligible names. SNDKB led the daily share ranking 58 times and the index ranking 77 times. PAXG led 12 times by share and once by the index. The comparison illustrates how recent trade intensity and balance change a current ranking. Neither leaderboard establishes substitution or market power.
 
-[Extension code](extension.py) · Coverage (private archive) · Upper nodes (private archive) · Instrument paths (private archive)
+[Extension code](extension.py) · [Coverage](results/extension_daily.csv) · [Upper nodes](results/extension_nodes.csv) · [Instrument paths](results/extension_paths.csv)
 
 ## Reproduction and sources
 
-The [analysis function](descriptive.py) takes the E2 daily panel and writes daily exposures (private archive), instrument coverage (private archive), conditional paths (private archive) and [membership comparisons](results/comparisons.csv). Running it uses only the local E1 measurements. The dated notices below supply instrument labels and promotional context.
+The [analysis function](descriptive.py) takes the E2 daily panel and writes [daily exposures](results/daily.csv), [instrument coverage](results/instruments.csv), [conditional paths](results/paths.csv) and [membership comparisons](results/comparisons.csv). Running it uses only the local E1 measurements. The dated notices below supply instrument labels and promotional context.
 
 - [Paxos gold backing](https://www.paxos.com/assets/paxg)
 - [Binance, 11 June, first five stock certificates](https://www.binance.com/en/support/announcement/detail/5646e3f9ea6b4c989cb76aa18bd99245)

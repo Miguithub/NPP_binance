@@ -24,7 +24,7 @@ The local ratios performed slightly better than the unrestricted components in t
 
 **Compact index.** The average daily rank correlation of the untrained gap with future share growth was 0.0344. Reversion to the 28-day average gave 0.3000. The gap is the percentile rank of the geometric mean of local scores minus the percentile rank of the current venue share. The reversion measure is the log ratio of the 28-day and seven-day share means, $\ln(\bar r_{28}/\bar r_7)$.
 
-[Locked outcome](results/locked_result.csv) · Daily losses (private archive) · [Block intervals](results/blocks.csv) · [Weekday sequences](results/weekday.csv)
+[Locked outcome](results/locked_result.csv) · [Daily losses](results/daily.csv) · [Block intervals](results/blocks.csv) · [Weekday sequences](results/weekday.csv)
 
 ## Market coverage and eligibility
 
@@ -34,4 +34,4 @@ We used a fixed June catalog and a later public spot symbol register. Candidate 
 
 The cache contains 654 candle responses. Of these, 573 returned observations, with 77,555 candles before route selection. Twenty-eight series have a shorter final UTC candle. Actual traded amounts enter unchanged. The notebook tests OHLC, nonnegative volumes, trading counts, unique UTC days and closing times. All thirty November BTC candles agree with the [monthly spot ZIP](https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1d/BTCUSDT-1d-2026-11.zip) and its [checksum](https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1d/BTCUSDT-1d-2026-11.zip.CHECKSUM). The extension establishes monthly market presence for eligibility. Only the pre-July archive provides the broader Q measure. No Q model was screened again.
 
-Daily calendar (private archive) · Membership checks (private archive) · Response hashes (private archive) · [Data collection](direct.py) · [Verification and scoring](test_protocol.py) · [Binance candle definitions](https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/market)
+[Daily calendar](results/calendar.csv) · [Membership checks](results/eligibility.csv) · [Response hashes](results/receipts.csv) · [Data collection](direct.py) · [Verification and scoring](test_protocol.py) · [Binance candle definitions](https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/market)

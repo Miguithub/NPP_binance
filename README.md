@@ -10,7 +10,9 @@
 
 **The selected three-level model reduced held-out mean squared error by 0.926%, below the 1% decision threshold.** The 95% block interval ran from −0.117% to +2.094%. We selected trade count, bilateral balance and observed archive age before scoring 146 origins from July through November 2026. The model beat a randomized tree by 0.821%. The simple share-reversion signal had a stronger rank correlation with subsequent changes than the compact negentropy gap.
 
-The separate descriptive study found a different index and volume leader on 37 of 145 eligible dates in a pool of PAXG and tokenized securities. The BTC neural network and time-series system failed to beat the share benchmark in validation. Run Python on [the verification script](experiments/npp_e2/verify.py) to audit ten public E2 summary tables.
+The separate descriptive study found a different index and volume leader on 37 of 145 eligible dates in a pool of PAXG and tokenized securities. The BTC neural network and time-series system failed to beat the share benchmark in validation. Run Python on [the verification script](experiments/npp_e2/verify.py) to audit all 24 public E2 output tables.
+
+The [formation ranking](experiments/npp_e2/taxonomy.csv) covers 371 assets. The [E2 data guide](experiments/npp_e2/#published-data) links all 24 result tables. The underlying source data remain private.
 
 ## E1 · What changes when the ranking changes?
 
