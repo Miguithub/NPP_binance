@@ -1,5 +1,9 @@
 # Nested Proportionality Principle | Three-level falsification tests
 
+[Research report](REPORT.md) · [Technical supplement](Methods.md) · [Analysis plan](protocol.md) · [Reference tables](results/)
+
+**Main finding.** No hierarchy met the reciprocal displacement criterion. In the daily forecasting experiment, the signed ratio reduced mean KL loss by 20.82% relative to persistence. Relative to a model with its ingredients the estimated gain was −0.092% (95% block interval −0.369% to +0.153%).
+
 Can the edges of a turnover hierarchy survive an independent competition test? Does signed negentropy help forecast tomorrow's distribution once its ingredients are known? This companion study separates these two questions from exact accounting. It uses daily observations. It has no dependency on the repository's intraday model.
 
 ## Experiments
@@ -8,12 +12,12 @@ Each folder contains a standalone Python notebook and an experiment-specific REA
 
 | Study | Main contrast | Key output |
 | --- | --- | --- |
-| [01 · Coverage and stability](01_quality/) | Common sessions, tails, unit roots, breaks and cointegration | `01_stationarity.csv` |
-| [02 · Cross-market competition](02_competition/) | Forward residualization, six directions, HAC and Holm | `02_primary.csv` |
-| [03 · Incremental signed negentropy](03_forecast/) | Conditional logits vs matched ingredients and classical baselines | `03_paired.csv` |
-| [04 · Same-venue veto](04_veto/) | Reciprocal effects, shifts and tail sensitivity | `04_veto.csv` |
-| [05 · ETF event](05_event/) | Absolute volumes vs relative changes and historical ranks | `05_summary.csv` |
-| [06 · Alternative hierarchies](06_search/) | All 315 balanced trees on eight labeled tokens | `06_survival.csv` |
+| [01 · Coverage and stability](01_quality/) | Common sessions, tails, unit roots, breaks and cointegration | [01_stationarity.csv](results/01_stationarity.csv) |
+| [02 · Cross-market competition](02_competition/) | Forward residualization, six directions, HAC and Holm | [02_primary.csv](results/02_primary.csv) |
+| [03 · Incremental signed negentropy](03_forecast/) | Conditional logits vs matched ingredients and classical baselines | [03_paired.csv](results/03_paired.csv) |
+| [04 · Same-venue veto](04_veto/) | Reciprocal effects, shifts and tail sensitivity | [04_veto.csv](results/04_veto.csv) |
+| [05 · ETF event](05_event/) | Absolute volumes vs relative changes and historical ranks | [05_summary.csv](results/05_summary.csv) |
+| [06 · Alternative hierarchies](06_search/) | All 315 balanced trees on eight labeled tokens | [06_survival.csv](results/06_survival.csv) |
 
 See the [analysis plan](protocol.md). This is a retrospective investigation. Experiment 06 is exploratory and follows the primary tests. The panels overlap economically. Counts of trees and directions are never independent replications.
 
@@ -32,11 +36,11 @@ python -m pip install -r requirements.txt
 python -m jupyter lab
 ```
 
-Place the authorized `inputs.zip` snapshot in this directory or set `NPP_HOME` to its containing directory. In Colab choose the file when prompted. Run all cells of each notebook. Inputs are checked against the archive's SHA-256 manifest and staged in a temporary directory. Every notebook writes its own CSV prefix to `results/` in the kernel working directory. Files with the same output name are overwritten on rerun. No data files, fitted results or credentials are distributed in this public directory. The exact original sample requires its private snapshot. If using equivalent inputs instead, preserve the schemas and calendars below. A snapshot in the working directory takes precedence over explicit file paths.
+Place the authorized `inputs.zip` snapshot in this directory or set `NPP_HOME` to its containing directory. In Colab choose the file when prompted. Run all cells of each notebook. Inputs are checked against the archive's SHA-256 manifest and staged in a temporary directory. Every notebook writes its own CSV prefix to `results/` in the kernel working directory. Files with the same output name are overwritten on rerun. This directory includes executed notebooks, 32 complete derived tables and a ratio-only extract of the daily event table. The underlying market panels are excluded. The exact original sample requires its private snapshot. If using equivalent inputs instead, preserve the schemas and calendars below. A snapshot in the working directory takes precedence over explicit file paths.
 
 ### Reconstructing the inputs
 
-- **External markets** — set `NPP_DATA` to a folder of one Parquet file per symbol, named `SYMBOL.parquet`. Use a unique, ascending, timezone-naive daily `time` key. The study needs BTC, LTC, ETH, XRP, DOGE, BNB and ADA from 2017-11-09 through 2026-12-19 inclusive, SPY, EFA, EEM, GLD, IEF, HYG and UUP on US exchange sessions through 2026-12-18, plus IBIT and ETHA from their first trading sessions. Required market fields are `volume`, `close`, `high`, `low` and `usd`. For crypto use Yahoo Finance reported USD activity. For ETFs use raw close times shares. For IBIT and ETHA only `time` and `usd` are used. Add FRED `VIXCLS.parquet` with `time` and `value` for lagged controls. Common date labels do not imply simultaneous closes.
+- **External markets** — set `NPP_DATA` to a folder of one Parquet file per symbol, named `SYMBOL.parquet`. Use a unique, ascending, timezone-naive daily `time` key. The [market data pipeline](../market_data/) creates the external series. The study needs BTC, LTC, ETH, XRP, DOGE, BNB and ADA from 2017-11-09 through 2026-12-19 inclusive, SPY, EFA, EEM, GLD, IEF, HYG and UUP on US exchange sessions through 2026-12-18, plus IBIT and ETHA from their first trading sessions. Required market fields are `volume`, `close`, `high`, `low` and `usd`. For crypto use Yahoo Finance reported USD activity. For ETFs use raw close times shares. For IBIT and ETHA only `time` and `usd` are used. Add FRED `VIXCLS.parquet` with `time` and `value` for lagged controls. Common date labels do not imply simultaneous closes.
 - **Single venue** — set `NPP_BINANCE` to a wide daily Parquet file with UTC `bar_start` and exclusive `bar_end`, June 2023 through June 2026. For SOL, ADA, ETH, BTC, AVAX, TRX, BNB, NEAR and SUI supply ticker-prefixed `_y` (base volume times close in USDT), `_observed` and `_active_trading`. For the first four also supply `_turnover_usdt_proxy`, `_taker_buy_usdt_proxy` and `_taker_sell_usdt_proxy` in consistent units. The panel includes October 2024 so that its exclusion is explicit. Computations never bridge that month.
 - **Archive option** — package the 17 market files under `markets/`, the venue file as `binance.parquet` and a UTF-8 `manifest.json` mapping all 18 relative paths to lowercase SHA-256 hex digests. No archive is needed if the direct environment variables are set.
 

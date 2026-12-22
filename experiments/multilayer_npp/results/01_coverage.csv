@@ -1,0 +1,12 @@
+symbol,calendar,usd_basis,first,last,n,expected,missing,off_calendar,duplicates,null_cells,null_dates,unsorted,nonfinite_usd,zero_usd,negative_usd,nonpositive_volume,formula_mismatch,rows_excluded_by_session_filter
+BTC,UTC,reported,2017-11-09,2026-12-19,3328,3328,0,0,0,0,0,0,0,0,0,0,0,1039
+LTC,UTC,reported,2017-11-09,2026-12-19,3328,3328,0,0,0,0,0,0,0,0,0,0,0,1039
+ETH,UTC,reported,2017-11-09,2026-12-19,3328,3328,0,0,0,0,0,0,0,0,0,0,0,1039
+XRP,UTC,reported,2017-11-09,2026-12-19,3328,3328,0,0,0,0,0,0,0,0,0,0,0,1039
+DOGE,UTC,reported,2017-11-09,2026-12-19,3328,3328,0,0,0,0,0,0,0,0,0,0,0,1039
+BNB,UTC,reported,2017-11-09,2026-12-19,3328,3328,0,0,0,0,0,0,0,0,0,0,0,1039
+ADA,UTC,reported,2017-11-09,2026-12-19,3328,3328,0,0,0,0,0,0,0,0,0,0,0,1039
+SPY,US stocks,close x shares,2017-11-09,2026-12-18,2289,2289,0,0,0,0,0,0,0,0,0,0,0,0
+EFA,US stocks,close x shares,2017-11-09,2026-12-18,2289,2289,0,0,0,0,0,0,0,0,0,0,0,0
+EEM,US stocks,close x shares,2017-11-09,2026-12-18,2289,2289,0,0,0,0,0,0,0,0,0,0,0,0
+GLD,US stocks,close x shares,2017-11-09,2026-12-18,2289,2289,0,0,0,0,0,0,0,0,0,0,0,0

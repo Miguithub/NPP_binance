@@ -1,0 +1,5 @@
+layer,directions,pairs,min_p,min_holm,directions_raw_pass,directions_holm_pass,directions_stable_holm_pass,reciprocal_raw_pass,reciprocal_holm_pass,reciprocal_stable_holm_pass
+1,56,28,0.08144252021075028,1.0,0,0,0,0,0,0
+2,420,210,0.03672849687737057,1.0,2,0,0,0,0,0
+3,70,35,0.0538442262542605,1.0,0,0,0,0,0,0
+all,546,273,0.03672849687737057,1.0,2,0,0,0,0,0

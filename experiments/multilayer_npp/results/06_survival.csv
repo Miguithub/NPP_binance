@@ -1,0 +1,4 @@
+rule,tested,survivors,best_reciprocal_splits
+raw_pass,315,0,0
+holm_pass,315,0,0
+stable_holm_pass,315,0,0

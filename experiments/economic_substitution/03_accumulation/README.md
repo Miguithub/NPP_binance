@@ -10,6 +10,8 @@ Are net crypto fund flows associated with reduced gold accumulation?
 
 Use signed subscriptions and changes in physical holdings. Inspect offset estimates, different time periods, weekly aggregation and an access event. A negative conditional association can arise from common shocks or timing differences. Account-level switching requires further identification.
 
+[Read the full study report](../REPORT.md) · [Inspect all tables](../results/)
+
 ## Reproduction
 
 Use Python 3.12 with the shared requirements. Put the study snapshot next to this notebook or in its parent folder. Run all cells in order. Every experiment is independent. Tables with this experiment's prefix in the local results directory will be replaced.
@@ -18,10 +20,10 @@ Use Python 3.12 with the shared requirements. Put the study snapshot next to thi
 
 - flows.parquet
 
-### Generated tables
+### Reference tables
 
-- 03_event.csv
-- 03_placebos.csv
-- 03_robustness.csv
-- 03_stability.csv
-- 03_timing.csv
+- [03_event.csv](../results/03_event.csv)
+- [03_placebos.csv](../results/03_placebos.csv)
+- [03_robustness.csv](../results/03_robustness.csv)
+- [03_stability.csv](../results/03_stability.csv)
+- [03_timing.csv](../results/03_timing.csv)

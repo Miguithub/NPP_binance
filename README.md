@@ -1,101 +1,74 @@
-# NPP + Graph Attention Networks: crypto volume redistribution
+# Nested Proportionality Principle (NPP)
 
-> EN: Graph Attention Network that jointly forecasts the 10-minute redistribution of transaction volume across crypto assets, with an economic prior (Nested Proportionality Principle). Ten paired seeds: −31% KL vs persistence; the NPP prior adds a small but 10/10-consistent gain.
+**How does trading volume shift across crypto assets, and which other markets compete for the same investor budget?** This repository studies those questions with ten-minute graph forecasts and daily tests of competition, signed negentropy and economic substitution.
 
-The model forecasts each asset's share of total crypto market volume over the next 10 minutes. Each asset is a node in a graph attention network (GAT), with the economic Nested Proportionality Principle (NPP) incorporated as a constraint. Ablation tests isolate its contributions through the graph edges and a regularization term in the loss.
+[Daily NPP report](experiments/multilayer_npp/REPORT.md) · [Economic substitution report](experiments/economic_substitution/REPORT.md) · [Market data](experiments/market_data/) · [Intraday models](docs/intraday.md)
 
-**Question:** Does an energy-based representation of NPP improve volume distribution forecasts over a GAT without that information?
+## Main findings
 
-## Key result: 10-seed paired ablation (chronological test set of 2,016 observations)
+| Question | Evidence | Interpretation |
+| --- | --- | --- |
+| Do NPP features improve ten-minute forecasts? | [Ten paired seeds](resultados/ablacion_10_semillas/contraste_emparejado_resumen.csv) on 2,016 test observations | The full graph attention network (GAT) reduced mean KL loss by **31.05%** relative to persistence. The incremental reduction relative to the unconstrained GAT was **0.71%**. |
+| Does signed negentropy improve daily forecasts? | [546 daily forecasts](experiments/multilayer_npp/results/03_paired.csv) from January 2025 through June 2026 | The model beat persistence by **20.82%**. Against the same model with the ratio's ingredients, the estimated gain was **−0.09%** (95% block interval −0.37% to +0.15%). |
+| Does the hierarchy reveal competing markets? | [Two proposed hierarchies](experiments/multilayer_npp/REPORT.md) and [315 alternative trees](experiments/multilayer_npp/results/06_survival.csv) | **None** met the requirement that higher activity in either branch predict lower activity in its sibling. |
+| Which markets might substitute for crypto? | [26 instruments](experiments/economic_substitution/results/01_replication.csv) across two periods and [35 funds](experiments/economic_substitution/results/05_tests.csv) across five timing assumptions | No stable aggregate displacement emerged. Individual investors may still switch between alternatives. |
 
-| Model | CE | KL | JS | MAE | RMSE |
-|---|---:|---:|---:|---:|---:|
-| Persistence | 3.0562 | 0.2639 | 0.0511 | 0.000969 | 0.00866 |
-| Unconstrained GAT (CLR graph) | 2.9756 | 0.1833 | 0.0391 | 0.000844 | 0.00727 |
-| GAT with NPP edges only | 2.9748 | 0.1825 | **0.0389** | **0.000842** | 0.00728 |
-| **GAT + NPP** (edges + loss) | **2.9743** | **0.1820** | 0.0390 | 0.000843 | **0.00727** |
+The intraday and daily studies use different models, features and horizons. Each percentage compares losses within one experiment. Lower Kullback–Leibler (KL) divergence means a closer forecast of the distribution of trading volume.
 
-```mermaid
-xychart-beta
-    title "KL medio en test (menor es mejor)"
-    x-axis ["Persistencia", "GAT libre", "NPP aristas", "GAT + NPP"]
-    y-axis "KL" 0.17 --> 0.27
-    bar [0.2639, 0.1833, 0.1825, 0.1820]
+## Which markets compete with crypto?
+
+A trader can switch between crypto and equities to speculate. A saver can choose between crypto funds and gold to hold wealth. The first decision may change trading activity, while the second may change net subscriptions or holdings. We examine those outcomes separately.
+
+![All eleven sector ETFs had positive partial volume correlations with crypto in both samples. The estimated relationship between real estate and crypto fund flows was negative with an interval crossing zero.](experiments/economic_substitution/sectors.svg)
+
+**Trading activity.** Across 1,682 US sessions, all eleven S&P 500 sector ETFs had positive conditional volume correlations with the eight-asset crypto basket in both periods. A [second calculation](experiments/economic_substitution/06_breadth/) matched 364–448 active Binance labels between consecutive sessions. Again, no instrument showed a negative association in both periods.
+
+**Fund flows.** The right panel estimates the change in sector flows associated with an additional USD 100 million in net BTC and ETH fund flows. The sample covers 59 sessions in early 2026 before exclusions. Real estate (XLRE) was the only sector with a negative sign at all five offsets. At the reference offset, the estimate was **−USD 2.75 million**, with a pointwise 95% interval from −7.02 to +1.52 million. None of the 175 comparisons passed the one-sided Holm screen at 5%.
+
+[Sector estimates](experiments/economic_substitution/results/01_replication.csv) · [Flow estimates](experiments/economic_substitution/results/05_tests.csv) · [Timing checks](experiments/economic_substitution/results/05_sector_signs.csv) · [Figure code](experiments/economic_substitution/plot_sectors.py)
+
+## What the principle predicts
+
+For a leaf with turnover $V_0$ and successive parent totals $V_1,\ldots,V_K$, define the conditional share $q_k=V_{k-1}/V_k$. If each parent sums disjoint children in comparable units, the leaf's root share and its surprisal satisfy
+
+$$
+\frac{V_0}{V_K}=\prod_{k=1}^K q_k,
+\qquad
+-\ln\frac{V_0}{V_K}=\sum_{k=1}^K -\ln q_k.
+$$
+
+This is an accounting identity. The choice of parent changes the economic interpretation. On the same 1,682 dates, expanding the crypto basket from two assets to eight changed the median BTC share of the outer basket from [41.76% to 31.50%](experiments/market_data/sensitivity.csv). The change in denominator alone explains that difference.
+
+The daily study makes two claims testable.
+
+- **Prediction.** With taker buy and sell turnover $B,S$, the signed index is $\eta=((B-S)/(B+S))/(-\ln q)$ for $0<q<1$ and $B+S>0$. Its incremental value depends on whether adding the ratio improves forecasts beyond its ingredients. The [forecast experiment](experiments/multilayer_npp/03_forecast/) requires at least 1% lower mean KL and stable gains across half-years.
+- **Competition.** For comparable investors, demand for one alternative should rise when an external change makes the other more costly. The [daily tests](experiments/economic_substitution/REPORT.md) examine absolute turnover, net flows, holdings, fees and access. Aggregate data cannot trace both sides of an individual portfolio decision.
+
+**Research decision.** Keep the proposed cross-market layer provisional. The strongest next test would compare eligible and unaffected investors around a fee or access change, observing purchases on both sides alongside deposits and withdrawals.
+
+## Explore the repository
+
+| Directory | Contents | Start here |
+| --- | --- | --- |
+| [Market data](experiments/market_data/) | 11 notebooks for 38 Yahoo Finance and FRED series, PyArrow, SQLite and calendar checks | [Build all panels](experiments/market_data/00_all.ipynb) · [Coverage](experiments/market_data/coverage.csv) |
+| [Multilayer NPP](experiments/multilayer_npp/) | Six executed notebooks covering diagnostics, displacement, next-day forecasts, veto tests, ETF approval and alternative trees | [Protocol](experiments/multilayer_npp/protocol.md) · [Methods](experiments/multilayer_npp/Methods.md) · [Tables](experiments/multilayer_npp/results/) |
+| [Economic substitution](experiments/economic_substitution/) | Seven executed notebooks covering sectors, exchange closures, gold, trading fees, fund flows, Binance breadth and platform access | [Sources](experiments/economic_substitution/SOURCES.md) · [Preparation](experiments/economic_substitution/preparation/) · [Tables](experiments/economic_substitution/results/) |
+| [Intraday research](docs/intraday.md) | Graph models, ten-seed ablations, BTC regime classification and the original research history | [GAT notebook](Modelo_GAT_NPP.ipynb) · [Ablations](GAT_crypto_contraste_experimental.ipynb) · [BTC topology](Importancia_topologia_informacional_BTC.ipynb) |
+
+## Check the published results
+
+From the repository root, run the following with Python 3.12. The check uses the standard library and the committed tables. It recomputes headline comparisons without downloading data or training models.
+
+```bash
+python experiments/verify.py
 ```
 
-- **GAT + NPP vs. persistence:** KL −31.1%, JS −23.8%, MAE −13.0%, and RMSE −16.0%. All three GAT variants outperform persistence on CE, KL, JS, node-level MAE, and node-level RMSE across all 10 seeds.
-- **Edge contribution:** Compared with the unconstrained GAT, NPP edges improve CE, KL, JS, and MAE in **10/10 seeds**. The 95% bootstrap CI for ΔKL is [−0.00097, −0.00051].
-- **Additional regularization:** CE and KL improve in 9/10 seeds, with slightly worse JS and MAE.
-- **Effect size:** The GAT accounts for 98.4% of the KL improvement, and NPP contributes the remaining 1.6%. The inductive bias is **small, consistent, and measurable**.
-- **Geometry:** Persistence has the lower Aitchison distance (2.78 vs. 4.66). The GAT variants allocate mass more accurately but reproduce tail log-ratios less accurately.
+For a full rerun, use a separate environment for each study. For example, to work with the substitution experiments, run
 
-### BTC information topology (chronological holdout, 7,808 observations)
+```bash
+cd experiments/economic_substitution
+python -m pip install -r requirements.txt
+python -m jupyter lab
+```
 
-The BTC share in the simplex (`BTC_y`) was evaluated as a volatility regime descriptor using nested models with the same architecture:
-
-| Three-regime classification | BA | Macro F1 |
-|---|---:|---:|
-| Dummy (majority class) | 0.333 | 0.184 |
-| LightGBM with topology only | 0.444 | 0.429 |
-| LightGBM with volatility only | 0.505 | 0.502 |
-| **LightGBM with volatility + topology** | **0.512** | **0.506** |
-
-On this holdout, adding topology to observable volatility improved both classification metrics. The experiments support its use as a volatility regime descriptor.
-
-**Stack:** Python · PyTorch (GAT) · LightGBM · XGBoost · scikit-learn · statsmodels · pandas · PyArrow
-
-## Data
-
-- Cryptoasset panel with all transactions converted to current U.S. dollars (stablecoin pairs), using 10-minute bars.
-- 20 features per node, computed causally from OHLCV and volume share: Shannon surprisal, liquidity and stability proxies, moving averages, MACD, RSI, skewness, kurtosis, and the operational index `n = EMA_precio / sorpresa`.
-- Chronological splits, purging, scaling fitted on training data only, and `shuffle=False`.
-
-## Workflow
-
-| Date (revision) | Stage | Decision |
-|---|---|---|
-| Aug 2026 | Initial single-agent approach (future BTC share) using mutual information, ARX, XGBoost, and walk-forward evaluation | The full simplex requires a joint model |
-| Sep 2026 | Data engineering and EDA for the 5-minute (`freq-5min`) and daily (`freq-diaria`) panels | Common causal features across all three frequencies |
-| Sep 2026 | **GAT + NPP model** (`Modelo_GAT_NPP.ipynb`, `modelo_gat_npp.py`) | Each asset is a node, with a causal CLR graph and softmax output over the simplex |
-| Sep 2026 | Three-seed comparison | The "unconstrained GAT" shared energy-based edges, so a clean control was needed |
-| Sep 2026 | **10-seed ablation** with three separately identifiable GAT variants | Main result (table above) |
-| Sep–Oct 2026 | BTC information topology (`analisis_topologia_informacional_btc.py`) | `BTC_y` contributes as a regime gate |
-| Oct 2026 | End-of-cycle analysis: NPP strength, identification, compositional coherence, and stability within the test set | [`FIN_DE_CICLO_DATOS_GAT.md`](FIN_DE_CICLO_DATOS_GAT.md) |
-
-Research notes: [energy-based head vs. GAT](NOTA_CIENTIFICA_CABEZA_ENERGETICA_VS_GAT_NPP.md) · [3 seeds](NOTA_CIENTIFICA_CONTRASTE_TRES_SEMILLAS.md) · [10 seeds](NOTA_CIENTIFICA_ABLACION_10_SEMILLAS.md) · [BTC topology](NOTA_CIENTIFICA_TOPOLOGIA_INFORMACIONAL_BTC.md).
-
-## Repository structure
-
-| File | Purpose |
-|---|---|
-| `Modelo_GAT_NPP.ipynb` · `modelo_gat_npp.py` | Joint model: executed notebook and reproducible source code |
-| `GAT_crypto_contraste_experimental.ipynb` | Three-seed comparison and 10-seed ablation |
-| `Importancia_topologia_informacional_BTC.ipynb` · `analisis_topologia_informacional_btc.py` | BTC information topology |
-| `Primer_acercamiento_modelo_un_solo_agente.ipynb` | Single-agent model |
-| `resultados/` | Per-seed CSVs, paired comparisons, and holdout / walk-forward metrics |
-
-## Reproduction
-
-1. `pip install -r requirements.txt` (with PyTorch for the GAT).
-2. Provide the price, volume, activity, and simplex Parquet files specified by each `Config`. In Colab, check the configured input paths and `GAT_RESULTS_DIR` against your Drive layout before running.
-3. For the GAT, run `Modelo_GAT_NPP.ipynb` or `python modelo_gat_npp.py`.
-4. For the topology analysis: `python analisis_topologia_informacional_btc.py --output-dir resultados/topologia_informacional_btc`.
-
-## Branches
-
-| Branch | Contents |
-|---|---|
-| `main` | 10-minute GAT + NPP model, ablations, notes, and results |
-| `exp/modelo-gat` | First joint GAT + NPP model |
-| `exp/contraste-tres-semillas` | Initial stability comparison |
-| `exp/ablacion-10-semillas` | Ablation with separately identifiable controls |
-| `exp/topologia-informacional-btc` · `exp/topologia-informacional-btc-a-k` | Information topology pipeline |
-| `exp/gat-fin-de-ciclo-conclusiones` | End-of-cycle data analysis |
-| `freq-5min` (+ `-eda`, `-experimentos`, `-id-bucle`, `-analisis-btc`) | 5-minute panel (Nov 2024 → Jan 2026): merge, data engineering, EDA, and BTC/BS experiments |
-| `freq-diaria` (+ `-id`) | Daily panel (Jul 2023 → Jul 2026): initial exploration of NPP and negentropy |
-
-## Limitations
-
-- The seeds measure optimization stability on a single chronological split. Robustness across periods requires walk-forward evaluation with the graph and scaling refitted in each window.
-- The 20 features operationalize NPP without market microstructure or conditional volatility. The estimated effect applies to this feature set and test period.
-- The experiments do not establish economic causality or profitability.
+The notebooks show their original estimates. Exact replay requires the matching source vintages and venue data. The repository contains **61 complete research tables and one event table limited to dates, offsets and log ratios** across the two studies. The [data pipeline](experiments/market_data/) also includes coverage and basket sensitivity. Raw provider records, account data and private archive links are excluded. The intraday project retains its [original filenames and research notes](docs/intraday.md) for continuity.

@@ -1,0 +1,4 @@
+pyarrow>=16
+tzdata>=2024.1
+ipykernel>=6.29
+jupyterlab>=4.2

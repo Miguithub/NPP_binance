@@ -1,0 +1,16 @@
+# Authorized market inputs and generated databases
+*.zip
+*.sqlite
+*.sqlite3
+*.db
+*.partial
+**/inputs/
+**/data/
+**/staging/
+**/raw/
+**/output/
+**/outputs/
+**/runs/
+**/05_daily.csv
+# Nested notebook run outputs stay local. The two study-level results folders are tracked.
+*/*/results/

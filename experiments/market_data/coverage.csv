@@ -1,0 +1,39 @@
+group,symbol,series,rows,start,end,measure,source
+01_crypto,BTC-USD,BTC,4477,2014-09-17,2026-12-19,reported USD,https://finance.yahoo.com/quote/BTC-USD/history/
+01_crypto,LTC-USD,LTC,4477,2014-09-17,2026-12-19,reported USD,https://finance.yahoo.com/quote/LTC-USD/history/
+01_crypto,ETH-USD,ETH,3328,2017-11-09,2026-12-19,reported USD,https://finance.yahoo.com/quote/ETH-USD/history/
+01_crypto,XRP-USD,XRP,3328,2017-11-09,2026-12-19,reported USD,https://finance.yahoo.com/quote/XRP-USD/history/
+01_crypto,DOGE-USD,DOGE,3328,2017-11-09,2026-12-19,reported USD,https://finance.yahoo.com/quote/DOGE-USD/history/
+01_crypto,BNB-USD,BNB,3328,2017-11-09,2026-12-19,reported USD,https://finance.yahoo.com/quote/BNB-USD/history/
+01_crypto,ADA-USD,ADA,3328,2017-11-09,2026-12-19,reported USD,https://finance.yahoo.com/quote/ADA-USD/history/
+01_crypto,SOL-USD,SOL,2445,2020-04-10,2026-12-19,reported USD,https://finance.yahoo.com/quote/SOL-USD/history/
+02_equities,SPY,SPY,4267,2010-01-04,2026-12-18,shares,https://finance.yahoo.com/quote/SPY/history/
+02_equities,EFA,EFA,4267,2010-01-04,2026-12-18,shares,https://finance.yahoo.com/quote/EFA/history/
+02_equities,EEM,EEM,4267,2010-01-04,2026-12-18,shares,https://finance.yahoo.com/quote/EEM/history/
+03_gold,GLD,GLD,4267,2010-01-04,2026-12-18,shares,https://finance.yahoo.com/quote/GLD/history/
+04_commodities,DBE,DBE,4267,2010-01-04,2026-12-18,shares,https://finance.yahoo.com/quote/DBE/history/
+04_commodities,DBB,DBB,4267,2010-01-04,2026-12-18,shares,https://finance.yahoo.com/quote/DBB/history/
+04_commodities,DBA,DBA,4267,2010-01-04,2026-12-18,shares,https://finance.yahoo.com/quote/DBA/history/
+05_treasuries_credit,BIL,BIL,4267,2010-01-04,2026-12-18,shares,https://finance.yahoo.com/quote/BIL/history/
+05_treasuries_credit,IEF,IEF,4267,2010-01-04,2026-12-18,shares,https://finance.yahoo.com/quote/IEF/history/
+05_treasuries_credit,TLT,TLT,4267,2010-01-04,2026-12-18,shares,https://finance.yahoo.com/quote/TLT/history/
+05_treasuries_credit,LQD,LQD,4267,2010-01-04,2026-12-18,shares,https://finance.yahoo.com/quote/LQD/history/
+05_treasuries_credit,HYG,HYG,4267,2010-01-04,2026-12-18,shares,https://finance.yahoo.com/quote/HYG/history/
+06_fx,UUP,UUP,4267,2010-01-04,2026-12-18,shares,https://finance.yahoo.com/quote/UUP/history/
+06_fx,EURUSD=X,EURUSD,4417,2010-01-01,2026-12-19,price only,https://finance.yahoo.com/quote/EURUSD%3DX/history/
+07_futures,ES=F,ES_F,4268,2010-01-04,2026-12-18,contracts,https://finance.yahoo.com/quote/ES%3DF/history/
+07_futures,NQ=F,NQ_F,4268,2010-01-04,2026-12-18,contracts,https://finance.yahoo.com/quote/NQ%3DF/history/
+08_stablecoins_etfs,USDT-USD,USDT,3328,2017-11-09,2026-12-19,reported USD,https://finance.yahoo.com/quote/USDT-USD/history/
+08_stablecoins_etfs,USDC-USD,USDC,2995,2018-10-08,2026-12-19,reported USD,https://finance.yahoo.com/quote/USDC-USD/history/
+08_stablecoins_etfs,IBIT,IBIT,738,2024-01-11,2026-12-18,shares,https://finance.yahoo.com/quote/IBIT/history/
+08_stablecoins_etfs,ETHA,ETHA,606,2024-07-23,2026-12-18,shares,https://finance.yahoo.com/quote/ETHA/history/
+09_macro,WALCL,WALCL,885,2010-01-06,2026-12-16,native units,https://fred.stlouisfed.org/series/WALCL
+09_macro,WDTGAL,WDTGAL,885,2010-01-06,2026-12-16,native units,https://fred.stlouisfed.org/series/WDTGAL
+09_macro,WLRRAL,WLRRAL,885,2010-01-06,2026-12-16,native units,https://fred.stlouisfed.org/series/WLRRAL
+09_macro,NFCI,NFCI,885,2010-01-01,2026-12-11,native units,https://fred.stlouisfed.org/series/NFCI
+09_macro,M2SL,M2SL,202,2010-01-01,2026-10-01,native units,https://fred.stlouisfed.org/series/M2SL
+09_macro,DGS10,DGS10,4242,2010-01-04,2026-12-17,native units,https://fred.stlouisfed.org/series/DGS10
+09_macro,DFII10,DFII10,4242,2010-01-04,2026-12-17,native units,https://fred.stlouisfed.org/series/DFII10
+09_macro,DGS3MO,DGS3MO,4242,2010-01-04,2026-12-17,native units,https://fred.stlouisfed.org/series/DGS3MO
+09_macro,DTWEXBGS,DTWEXBGS,4219,2010-01-04,2026-12-11,native units,https://fred.stlouisfed.org/series/DTWEXBGS
+09_macro,VIXCLS,VIXCLS,4300,2010-01-04,2026-12-17,native units,https://fred.stlouisfed.org/series/VIXCLS
