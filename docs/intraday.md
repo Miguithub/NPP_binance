@@ -56,14 +56,14 @@ The [GAT implementation](../modelo_gat_npp.py) uses PyTorch. The [topology analy
 
 ## Research history
 
-The original filenames and historical notes below retain their Spanish names. The links preserve the original analyses and results.
+Read the [English research notes](history/) for the complete historical comparisons. Executable file names match the archive.
 
 | Stage | Research decision | Original material |
 | --- | --- | --- |
 | August 2026 | Forecast BTC's future share with mutual information, ARX, XGBoost and forward evaluation, then model the joint distribution | [Single-asset notebook](../Primer_acercamiento_modelo_un_solo_agente.ipynb) |
-| September 2026 | Build the joint graph model and compare the energy-based head | [Model note](../NOTA_CIENTIFICA_CABEZA_ENERGETICA_VS_GAT_NPP.md) |
-| September 2026 | Separate edge construction and loss regularization | [Three seeds](../NOTA_CIENTIFICA_CONTRASTE_TRES_SEMILLAS.md) · [Ten seeds](../NOTA_CIENTIFICA_ABLACION_10_SEMILLAS.md) |
-| September–October 2026 | Evaluate BTC topology as a regime descriptor | [Topology note](../NOTA_CIENTIFICA_TOPOLOGIA_INFORMACIONAL_BTC.md) |
-| October 2026 | Assess strength, identification, compositional coherence and stability | [Closing analysis](../FIN_DE_CICLO_DATOS_GAT.md) |
+| September 2026 | Build the joint graph model and compare the energy-based head | [Model note](history/energy-heads.md) |
+| September 2026 | Separate edge construction and loss regularization | [Three seeds](history/three-seeds.md) · [Ten seeds](history/ten-seeds.md) |
+| September–October 2026 | Evaluate BTC topology as a regime descriptor | [Topology note](history/btc-regimes.md) |
+| October 2026 | Assess strength, identification, compositional coherence and stability | [Closing analysis](history/closing-analysis.md) |
 
 The original development branches include `exp/modelo-gat`, `exp/contraste-tres-semillas`, `exp/ablacion-10-semillas`, `exp/topologia-informacional-btc`, `exp/topologia-informacional-btc-a-k` and `exp/gat-fin-de-ciclo-conclusiones`. The `freq-5min` family covers the November 2024–January 2026 five-minute panel. The `freq-diaria` family covers the July 2023–July 2026 daily panel. The current daily falsification and substitution studies are under [experiments](../experiments/) on `main`.

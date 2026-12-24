@@ -1,8 +1,27 @@
 # Nested Proportionality Principle (NPP)
 
-**How does trading volume shift across crypto assets, and which other markets compete for the same investor budget?** This repository studies those questions with ten-minute graph forecasts and daily tests of competition, signed negentropy and economic substitution.
+**Where does trading activity move, and how much does a market hierarchy help us predict?** This research follows trading volume across assets, categories and larger groups. The main descriptive result is that most measured redistribution occurs among close peers. Predictive gains depend on the benchmark.
 
-[Daily NPP report](experiments/multilayer_npp/REPORT.md) · [Economic substitution report](experiments/economic_substitution/REPORT.md) · [Market data](experiments/market_data/) · [Intraday models](docs/intraday.md)
+[Research guide](studies/) · [Original December study](docs/original-layer-study.md) · [Daily experiments](docs/early.md) · [Intraday notes](docs/history/) · [Data pipeline](experiments/market_data/)
+
+## E3–E8 · From the hierarchy to the forecast
+
+| Study | Main result | Report |
+| --- | --- | --- |
+| [E3 · Layer tests](studies/E3/) | The square-root restriction failed at all three Binance layers. The proposed grouping ranked 54th among 201 trees. | [PDF](studies/E3/E3_Research_Report.pdf) |
+| [E4 · Location of change](studies/E4/) | Changes within categories accounted for 64.35% of measured redistribution on Binance and 77.27% on the ETF panel. | [PDF](studies/E4/E4_Research_Report.pdf) |
+| [E5 · Negentropy](studies/E5/) | On Binance, 72.09% of the same-day divergence between turnover and normalized index weights arose inside categories. | [PDF](studies/E5/E5_Research_Report.pdf) |
+| [E6 · Direction](studies/E6/) | None of six cross-layer directions passed in both windows. None of five weekly targets passed all comparisons. | [PDF](studies/E6/E6_Research_Report.pdf) |
+| [E7 · Resistance](studies/E7/) | Across 28-day changes, the pooled contribution of resistance was 13.60% at the asset layer, 1.50% at the category layer and 4.39% at the block layer. | [PDF](studies/E7/E7_Research_Report.pdf) |
+| [E8 · Ten functions and two neural architectures](studies/E8/) | On Binance the selected formula with share controls beat the selected MLP and LSTM by 6.91% and 10.40%. Root-share history alone still had the lowest error. | [PDF](studies/E8/E8_Research_Report.pdf) |
+
+**Why the benchmark matters.** In the [score-only follow-up](studies/E8/E8_Formula_Only.ipynb), all ten fitted score histories trailed root-share history on both panels. In the main ETF comparison the selected formula's lead over the neural finalists was statistically uncertain. These are forecasts of changes in turnover share. The July–November 2026 window had appeared in earlier research.
+
+Read the [E3–E6 comparison](studies/mid.md) and the [E7–E8 comparison](studies/latest.md) for definitions, horizons and uncertainty. The original market snapshots stay private. Public notebooks preserve their recorded results. Full numerical replay requires matching inputs.
+
+## Earlier daily studies
+
+[Three-layer measurement](docs/three-layers.md) · [First predictive tests](docs/translations/daily-hierarchy.md) · [Economic substitution](docs/translations/economic-substitution.md) · [One-page review through E2](docs/NPP_One_Page.pdf) · [Detailed review through E2](docs/NPP_Research_Report.pdf)
 
 ## E2 · Can nested scores beat a share forecast?
 
@@ -93,4 +112,4 @@ python -m pip install -r requirements.txt
 python -m jupyter lab
 ```
 
-The notebooks show their original estimates. Exact replay requires the matching source vintages and venue data. The two earlier daily studies contain **61 complete research tables and one event table limited to dates, offsets and log ratios** across the two studies. The [data pipeline](experiments/market_data/) also includes coverage and basket sensitivity. Raw provider records, account data and private archive links are excluded. The intraday project retains its [original filenames and research notes](docs/intraday.md) for continuity.
+The notebooks show their original estimates. Exact replay requires the matching source vintages and venue data. The two earlier daily studies contain **61 complete research tables and one event table limited to dates, offsets and log ratios** across the two studies. The [data pipeline](experiments/market_data/) also includes coverage and basket sensitivity. Raw provider records, account data and private archive links are excluded. The [intraday guide](docs/intraday.md) links the English research notes and original code.

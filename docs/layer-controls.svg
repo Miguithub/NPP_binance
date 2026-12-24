@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="950" height="368" viewBox="0 0 950 368" role="img" aria-labelledby="t desc">
+<title id="t">QPMD's advantage shrinks with each control</title>
+<desc id="desc">At the asset layer, forecast error reductions fall from 1.66 to 0.42 percent in validation and from 1.89 to 0.15 percent in the test. The final test interval crosses zero. Point labels follow the source, and interval lengths reproduce the original graphic.</desc>
+<rect width="950" height="368" rx="10" fill="#f6f9fb"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#102f49">
+<text x="28" y="32" font-size="21" font-weight="700">QPMD’s advantage shrinks with each control</text>
+<text x="28" y="58" font-size="15">Reduction in mean squared error against the baseline, with 95% intervals. Controls are cumulative.</text>
+<g transform="translate(-145,0)">
+<path stroke="#cfdae1" d="M611 83V298 M756 83V298 M902 83V298"/>
+<path stroke="#738998" d="M465 83V298"/>
+<g text-anchor="middle" font-size="14"><text x="465" y="318">0%</text><text x="611" y="318">1%</text><text x="756" y="318">2%</text><text x="902" y="318">3%</text></g>
+<g stroke="#105f99" stroke-width="3" fill="#105f99">
+<path d="M606 94H820 M520 148H679 M478 202H634 M479 256H579"/>
+<circle cx="707" cy="94" r="4.5"/><circle cx="597" cy="148" r="4.5"/><circle cx="551" cy="202" r="4.5"/><circle cx="526" cy="256" r="4.5"/>
+</g>
+<g stroke="#a54b17" stroke-width="3" fill="#a54b17">
+<path d="M579 115H905 M504 169H688 M481 223H644 M398 277H577"/>
+<rect x="735" y="110" width="9" height="9"/><rect x="585" y="164" width="9" height="9"/><rect x="550" y="218" width="9" height="9"/><rect x="482" y="272" width="9" height="9"/>
+</g>
+<g font-size="14" fill="#105f99"><text x="833" y="99">1.66% · Validation</text><text x="690" y="153">0.91%</text><text x="646" y="207">0.59%</text><text x="591" y="261">0.42%</text></g>
+<g font-size="14" fill="#934011"><text x="917" y="120">1.89% · Test</text><text x="700" y="174">0.86%</text><text x="656" y="228">0.62%</text><text x="589" y="282">0.15%</text></g>
+</g>
+<g font-size="15"><text x="28" y="110">Simple baseline</text><text x="28" y="164">Flexible baseline</text><text x="28" y="218">Exclude listings and delistings</text><text x="28" y="272">Add price controls</text></g>
+<text x="28" y="349" font-size="14">Binance daily data · Asset layer · Seven-day horizon · Validation Jan 2025–Jun 2026 · Test Jul–Nov 2026</text>
+</g></svg>
